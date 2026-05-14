@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Для тёмы</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: url('https://allwebs.ru/images/2026/05/03/ed1b7f29ccaa6d3dce72823a0fc28925.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 100vh;
+}
+
+.card {
+  background: rgba(255,255,255,0.9);
+  padding: 20px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+h2 {
+  color: #2d6a4f;
+  font-size: 20px;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+}
+
+button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #38b000;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .card {
+    width: 95%;
+    padding: 15px;
+  }
+}
+
+button:hover {
+  background: #2d8600;
+}
+
+.screen {
+  display: none;
+}
+
+.timer {
+  font-size: 32px;
+  font-weight: 900;
+  color: #d46c57;
+  margin-top: 20px;
+  letter-spacing: 1px;
+  line-height: 1.5;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Викторина!</h2>
+
+
+<script>
+let pass = prompt("Введи пароль");
+
+if (pass !== "2705") {
+  document.body.innerHTML = `
+  
+  <div style="
+    width:100%;
+    min-height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    background:url('https://allwebs.ru/images/2026/05/03/ed1b7f29ccaa6d3dce72823a0fc28925.jpg');
+    background-size:cover;
+    background-position:center;
+
+    font-family:Arial;
+    text-align:center;
+  ">
+
+    <h1 style="
+      color:#7a3b3b;
+      font-size:42px;
+      margin-bottom:20px;
+    ">
+      Глуппи туппи
+    </h1>
+
+    <img 
+      src="https://allwebs.ru/images/2026/05/11/90b251e3debe68b5da4907923a2d6e89.gif"
+      style="
+        width:300px;
+        border-radius:25px;
+      "
+    >
+
+  </div>
+  `;
+}
+
+</script>
+<!-- 1 ВОПРОС -->
+<div id="q1" class="screen">
+<p>Где мы впервые поцеловались?</p>
+<button onclick="show('img1')">В коттедже</button>
+<button onclick="wrong()">Около моего подъезда</button>
+</div>
+
+<!-- 1 ФОТО -->
+<div id="img1" class="screen">
+<img src="https://allwebs.ru/images/2026/05/11/5dc6f9cbb6cae5f78416123e65b69dee.jpeg">
+<p>Каждый момент с тобой особенный💚</p>
+<button onclick="show('q2')">клик ➜</button>
+</div>
+
+<!-- 2 ВОПРОС -->
+<div id="q2" class="screen">
+<p>Сколько времени мы уже вместе?</p>
+<button onclick="show('timerScreen')">Год!</button>
+<button onclick="wrong()">Блин, я забыл</button>
+</div>
+
+<!-- ТАЙМЕР -->
+<div id="timerScreen" class="screen">
+<h3>хихих</h3>
+<img src="https://allwebs.ru/images/2026/05/11/b507102d9a9d1412a8ab7f80ef44098b.jpeg">
+<div class="timer" id="timer"></div>
+<button onclick="show('q4')">клик ➜</button>
+</div>
+
+<!-- 3 ВОПРОС -->
+<div id="q4" class="screen">
+<img src="https://allwebs.ru/images/2026/05/11/5989297482ac22fd88c2398e44493fdc.jpeg">
+<p>К какому празднику ты дарил этот букет?</p>
+<button onclick="wrong()">День рождения</button>
+<button onclick="show('img2')">Без повода</button>
+<button onclick="wrong()">14 февраля</button>
+</div>
+
+<!-- 2 ФОТО -->
+<div id="img2" class="screen">
+<img src="https://allwebs.ru/images/2026/05/11/32de94c98e17f40477a9618d9890beae.gif">
+<p>спасибо тебе за каждый цветочек и подарочек💚</p>
+<button onclick="show('q5')">клик ➜</button>
+</div>
+
+<!-- 4 ВОПРОС -->
+<div id="q5" class="screen">
+<p>В какую игру мы играли вместе ПЕРВЫЙ РАЗ?</p>
+<button onclick="wrong()">United heist</button>
+<button onclick="wrong()">We were here too</button>
+<button onclick="show('q6')">We were here</button>
+</div>
+
+<!-- 5 ВОПРОС -->
+<div id="q6" class="screen">
+<p>Сколько игр мы прошли?(то что мы закончили полностью. либо сюжетки, либо осталось прохождение на 100%)</p>
+<button onclick="wrong()">4</button>
+<button onclick="wrong()">6</button>
+<button onclick="show('q7')">9</button>
+<p>я сама не уверена в ответе)</p>
+</div>
+
+<!-- 6 ВОПРОС -->
+<div id="q7" class="screen">
+<p>А сколько игр мы так и не допрошли?)</p>
+<button onclick="wrong()">3</button>
+<button onclick="wrong()">8</button>
+<button onclick="show('q8')">6</button>
+<p>без резика</p>
+</div>
+
+<!-- 7 ВОПРОС -->
+<div id="q8" class="screen">
+<p>Какой магазин стоял рядом с "нашим двориком"?</p>
+<button onclick="show('img3')">Магнит</button>
+<button onclick="wrong()">Пятерочка</button>
+<button onclick="wrong()">Ярче</button>
+</div>
+
+<!-- 3 ФОТО -->
+<div id="img3" class="screen">
+<img src="https://allwebs.ru/images/2026/05/03/cd6e639355187447e1c8fe248bea5854.jpg">
+<p>Наше место силы?</p>
+<button onclick="show('q9')">клик ➜</button>
+</div>
+
+<!-- 8 ВОПРОС -->
+<div id="q9" class="screen">
+<p>А сколько аниме/фильмов мы посмотрели за этот год?</p>
+<button onclick="wrong()">19</button>
+<button onclick="show('q10')">15</button>
+<button onclick="wrong()">9</button>
+<p>естественно те, которые мы посмотрели полностью</p>
+</div>
+
+<!-- 9 ВОПРОС -->
+<div id="q10" class="screen">
+<p>Сколько вещей было куплено вместе?(в Галереи)</p>
+<button onclick="wrong()">3</button>
+<button onclick="show('img4')">7</button>
+<button onclick="wrong()">4</button>
+</div>
+
+<!-- 4 ФОТО -->
+<div id="img4" class="screen">
+<p>Наушники, провод для телефона, джинсы, 2 кофточки, шорты, майка</p>
+<img src="https://allwebs.ru/images/2026/05/11/f3c866781120cbcd921f7c0d253a4a76.gif">
+<p>возможно, я вообще не права</p>
+<button onclick="show('q11')">клик ➜</button>
+</div>
+
+<!-- 10 ВОПРОС -->
+<div id="q11" class="screen">
+<p>Что я люблю больше всего на свете?</p>
+<button onclick="show('img5')">тебя!!</button>
+<button onclick="show('img5')">Артема Горбачева</button>
+<button onclick="show('img5')">тёмочку</button>
+</div>
+
+<!-- 5 ФОТО -->
+<div id="img5" class="screen">
+<img src="https://allwebs.ru/images/2026/05/11/f3a1687ff361c48ac99c236072a99c2c.jpeg">
+<button onclick="show('final')">клик ➜</button>
+</div>
+
+<!-- ФИНАЛ -->
+<div id="final" class="screen">
+<h2>Ты большой молодец!</h2>
+<img src="https://allwebs.ru/images/2026/05/11/b7626cacf34b6f6a3a56329685aa996f.jpeg">
+<p>Безумно тебя люблю. Спасибо тебе за этот чудесный год! Дальше - больше, ведь так?)💚</p>
+</div>
+
+</div>
+
+<script>
+
+
+// показываем экран
+function show(id) {
+  let screens = document.getElementsByClassName("screen");
+  for (let i = 0; i < screens.length; i++) {
+    screens[i].style.display = "none";
+  }
+  document.getElementById(id).style.display = "block";
+}
+
+// неправильный ответ
+function wrong() {
+  alert("Неправильно!!");
+}
+
+// таймер отношений
+let startDate = new Date("2025-05-27T00:00:00");
+
+function updateTimer() {
+  let now = new Date();
+  let diff = now - startDate;
+
+  let seconds = Math.floor(diff / 1000);
+  let minutes = Math.floor(seconds / 60);
+  let hours = Math.floor(minutes / 60);
+  let days = Math.floor(hours / 24);
+
+  let years = Math.floor(days / 365);
+  let months = Math.floor((days % 365) / 30);
+  let remainingDays = days % 30;
+
+document.getElementById("timer").innerHTML =
+  years + " лет " +
+  months + " мес " +
+  remainingDays + " дней " +
+  (hours % 24) + " часов " +
+  (minutes % 60) + " минут " +
+  (seconds % 60) + " секунд";
+}
+
+setInterval(updateTimer, 1000);
+
+// старт
+window.onload = function() {
+  show("q1");
+};
+
+</script>
+
+</body>
+</html>
